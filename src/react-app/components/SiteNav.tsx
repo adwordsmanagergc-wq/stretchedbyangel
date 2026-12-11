@@ -222,12 +222,12 @@ export const SiteFooter = forwardRef<HTMLElement, { tagline?: string }>(function
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/[0.06]">
-          <p className={heading}>Assisted stretching near you</p>
+          <p className={heading}>Home visits across the Gold Coast</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {TIER1_SUBURBS.map(({ slug, name }) => (
               <li key={slug}>
                 <Link to={`/assisted-stretching/${slug}`} className={item}>
-                  Assisted Stretching {name}
+                  {name}
                 </Link>
               </li>
             ))}
