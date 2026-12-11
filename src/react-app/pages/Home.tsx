@@ -795,7 +795,7 @@ export default function HomePage() {
                   className="surface surface-hover flex items-center gap-2 h-full rounded-xl px-4 py-3 text-sm text-foreground hover:text-primary transition-colors"
                 >
                   <MapPin className="w-4 h-4 text-primary shrink-0" />
-                  Assisted Stretching {name}
+                  {name}
                 </Link>
               </li>
             ))}
