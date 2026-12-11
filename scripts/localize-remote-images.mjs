@@ -16,6 +16,9 @@ import sharp from "sharp";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "public/images");
 const BASE = "https://019cb84d-8ead-73c3-a40b-714550aaa6fe.mochausercontent.com/";
+// Fallback: the copies already served by the live site (the original host
+// returned HTTP 522 in Dec 2026 and broke every Vercel build).
+const LIVE = "https://www.stretchedbyangel.com/images/";
 
 // [remote file, local WebP name, max width]
 const JOBS = [
@@ -33,8 +36,12 @@ for (const [remote, name, maxWidth] of JOBS) {
   const dest = resolve(OUT, name);
   if (existsSync(dest)) continue;
   try {
-    const res = await fetch(BASE + remote);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    let res = await fetch(BASE + remote).catch(() => null);
+    if (!res || !res.ok) {
+      const first = res ? `HTTP ${res.status}` : "network error";
+      res = await fetch(LIVE + name).catch(() => null);
+      if (!res || !res.ok) throw new Error(`${first}, live copy ${res ? `HTTP ${res.status}` : "network error"}`);
+    }
     const input = Buffer.from(await res.arrayBuffer());
     const info = await sharp(input)
       .resize({ width: maxWidth, withoutEnlargement: true })
